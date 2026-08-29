@@ -27,8 +27,14 @@
 .AppleDouble
 .LSOverride
 
-# Icon must end with two \r
-Icon
+# The Finder custom-icon file is literally named "Icon" plus a carriage
+# return, so this rule must keep its trailing CRs. Without them the rule is
+# a bare "Icon", and with core.ignorecase=true (the macOS default) that
+# silently swallows the whole icon/ directory. The negation below is the
+# guard for the next time an editor strips the CRs.
+Icon
+!icon/
+!icon/**
 
 # Thumbnails
 ._*
@@ -661,7 +667,11 @@ GitHub.sublime-settings
 
 # Swap
 [._]*.s[a-v][a-z]
-!*.svg  # comment out if you don't need vector files
+# The swap glob above also matches any _name.svg / .name.svg, so vector
+# files need this negation. It must sit on its own line: git has no
+# trailing comments, and "!*.svg  # ..." is read as a pattern that matches
+# nothing, which is how this rule was dead until now.
+!*.svg
 [._]*.sw[a-p]
 [._]s[a-rt-v][a-z]
 [._]ss[a-gi-z]
